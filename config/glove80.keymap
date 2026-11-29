@@ -248,7 +248,7 @@
         };
 
         usb_toggle {
-            bindings = <&out OUT_TOG>;
+            bindings = <&usb_win>;  // was OUT_TOG: always USB + Windows layer
             key-positions = <70 73>;
         };
 
@@ -530,7 +530,7 @@
 &none         &none            &none            &none            &none            &none                                                             &none  &none            &none              &none                 &none                 &none
 &none         &rgb_ug RGB_SPI  &rgb_ug RGB_SAI  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_TOG                                                   &none  &none            &none              &none                 &none                 &none
 &sys_reset    &rgb_ug RGB_SPD  &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &rgb_ug RGB_BRD  &rgb_ug RGB_EFF                                                   &none  &none            &none              &none                 &none                 &bootloader
-&out OUT_TOG  &sys_reset       &none            &none            &none            &none            &bt_2  &bt_3  &none         &none  &none  &none  &none  &none            &none              &none                 &none                 &sys_reset
+&usb_win      &sys_reset       &none            &none            &none            &none            &bt_2  &bt_3  &none         &none  &none  &none  &none  &none            &none              &none                 &none                 &sys_reset
 &none         &none            &none            &none            &none                             &bt_0  &bt_1  &usb_win  &none  &none  &none         &kp C_VOLUME_UP  &kp C_VOLUME_DOWN  &kp C_BRIGHTNESS_INC  &kp C_BRIGHTNESS_DEC  &to 0
             >;
         };
