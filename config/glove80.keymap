@@ -310,13 +310,27 @@
         };
 
         ctrlz {
-            bindings = <&kp RG(Z)>;
+            bindings = <&kp LC(Z)>;
             key-positions = <38 36>;
+            layers = <0>;  // Windows: Ctrl
+        };
+
+        ctrlz_mac {
+            bindings = <&kp LG(Z)>;
+            key-positions = <38 36>;
+            layers = <1>;  // Mac: Cmd
         };
 
         ctrlshiftt {
-            bindings = <&kp LS(RG(T))>;
+            bindings = <&kp LS(LC(T))>;
             key-positions = <24 26 13>;
+            layers = <0>;  // Windows: Ctrl
+        };
+
+        ctrlshiftt_mac {
+            bindings = <&kp LS(LG(T))>;
+            key-positions = <24 26 13>;
+            layers = <1>;  // Mac: Cmd
         };
 
         f8 {
@@ -377,6 +391,13 @@
         ctrlc {
             bindings = <&kp LC(C)>;
             key-positions = <38 25>;
+            layers = <0>;  // Windows: Ctrl
+        };
+
+        ctrlc_mac {
+            bindings = <&kp LG(C)>;
+            key-positions = <38 25>;
+            layers = <1>;  // Mac: Cmd
         };
 
         f3 {
@@ -400,13 +421,27 @@
         };
 
         ctrl_v {
-            bindings = <&kp RG(V)>;
+            bindings = <&kp LC(V)>;
             key-positions = <37 50>;
+            layers = <0>;  // Windows: Ctrl
+        };
+
+        ctrl_v_mac {
+            bindings = <&kp LG(V)>;
+            key-positions = <37 50>;
+            layers = <1>;  // Mac: Cmd
         };
 
         ctrlx {
-            bindings = <&kp RG(X)>;
+            bindings = <&kp LC(X)>;
             key-positions = <26 13>;
+            layers = <0>;  // Windows: Ctrl
+        };
+
+        ctrlx_mac {
+            bindings = <&kp LG(X)>;
+            key-positions = <26 13>;
+            layers = <1>;  // Mac: Cmd
         };
 
         left_boot {
@@ -437,11 +472,6 @@
         underbar {
             bindings = <&kp UNDERSCORE>;
             key-positions = <38 37>;
-        };
-
-        Copy {
-            bindings = <&kp LG(C)>;
-            key-positions = <38 25>;
         };
     };
 
