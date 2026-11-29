@@ -175,7 +175,7 @@
             label = "BT_0";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 0 &to 1>;  // BT1 = Mac -> Mac layer
+            bindings = <&out OUT_BLE &bt BT_SEL 0 &to 1>;  // BT1 = Mac -> Mac layer
         };
 
         bt_1_win: bt_profile_macro_1 {
@@ -535,12 +535,12 @@
             // (On Windows the OS maps Caps Lock -> Left Ctrl, so the same key is Ctrl there and Cmd here.)
 
             bindings = <
-&bt_3_Tablet          &bt_2_Phone                   &bt_1_win  &bt_0_mac       &usb_win                                                                                                                                                     &kp F6     &tog 2        &kp F8     &kp F9                         &kp F10
-&kp GRAVE             &kp N1                        &kp N2     &x_3            &kp N4        &kp N5                                                                                                                                &kp N6   &kp N7     &kp Y         &kp PG_UP  &kp PAGE_DOWN                  &kp EQUAL
-&kp TAB               &kp LS(T)                     &kp W      &kp E           &kp C         &mkp LCLK                                                                                                                             &kp SQT  &kp U      &kp I         &kp O      &kp SEMI                       &kp END
-&mt LGUI ESCAPE       &kp A                         &kp S      &kp D           &kp F         &kp G                                                                                                                                 &kp H    &kp J      &kp K         &kp L      &pht_right_semicolon 4 DOT     &kp SEMICOLON
-&mt LEFT_SHIFT GRAVE  &Pht_left_shift LEFT_SHIFT Z  &kp Q      &kp R           &kp T         &kp V      &globe_emoji GLOBE LC(LG(SPACE))                                 &kp RCTRL   &usb_win   &mkp LCLK  &mkp RCLK            &kp PG_DN                 &kp B    &nj_shift  &kp M         &kp P      &pht_right_shift1 RSHFT COMMA  &mt LEFT_SHIFT DOT
-&tapdance1            &Pht_Numberlayer 6 UNDER      &kp LGUI   &mt LCTRL RGUI  &kp LEFT_ALT             &left_backspace LA(LEFT_SHIFT) BACKSPACE  &kp DELETE  &mkp RCLK  &kp RALT   &rightenter 6 ENTER  &Pht_Numberlayer 2 SPACE           &kp LEFT   &kp UP_ARROW  &kp DOWN   &kp RIGHT                      &magic 3 0
+&bt_3_Tablet          &bt_2_Phone                   &bt_1_win  &bt_0_mac           &usb_win                                                                                                                                                     &kp F6     &tog 2        &kp F8     &kp F9                         &kp F10
+&kp GRAVE             &kp N1                        &kp N2     &x_3                &kp N4        &kp N5                                                                                                                                &kp N6   &kp N7     &kp Y         &kp PG_UP  &kp PAGE_DOWN                  &kp EQUAL
+&kp TAB               &kp LS(T)                     &kp W      &kp E               &kp R         &mkp LCLK                                                                                                                             &kp SQT  &kp U      &kp I         &kp O      &kp SEMI                       &kp END
+&mt LGUI ESCAPE      &kp A                         &kp S      &kp D               &kp F         &kp G                                                                                                                                 &kp H    &kp J      &kp K         &kp L      &pht_right_semicolon 4 DOT     &kp SEMICOLON
+&mt LEFT_SHIFT GRAVE  &Pht_left_shift LEFT_SHIFT Z  &kp Q      &kp C               &kp T         &kp V      &globe_emoji GLOBE LC(LG(SPACE))                                 &kp RCTRL    &usb_win   &mkp LCLK  &mkp RCLK            &kp PG_DN                 &kp B    &nj_shift  &kp M         &kp P      &pht_right_shift1 RSHFT COMMA  &mt LEFT_SHIFT DOT
+&tapdance1            &Pht_Numberlayer 6 UNDER      &kp LGUI  &mt LCTRL RGUI  &kp LEFT_ALT             &left_backspace LA(LEFT_SHIFT) BACKSPACE  &kp DELETE  &mkp RCLK  &kp RALT   &rightenter 6 ENTER  &Pht_Numberlayer 2 SPACE           &kp LEFT   &kp UP_ARROW  &kp DOWN   &kp RIGHT                      &magic 3 0
             >;
         };
 
