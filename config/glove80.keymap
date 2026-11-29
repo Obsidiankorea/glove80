@@ -38,11 +38,29 @@
             mods = <(MOD_LGUI|MOD_RGUI)>;
         };
 
+        // Ctrl (+Cmd) + arrow -> exactly Ctrl+arrow (macOS "move to space" shortcut)
+        mac_left_spaces: mac_left_spaces {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_LEFT_SPACES";
+            #binding-cells = <0>;
+            bindings = <&kp LC(LEFT)>, <&kp LC(LEFT)>;
+            mods = <(MOD_LGUI|MOD_RGUI)>;
+        };
+
+        // Ctrl held (e.g. Ctrl+Cmd+arrow for Spaces): send Ctrl+arrow
+        mac_left_ctrl: mac_left_ctrl {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_LEFT_CTRL";
+            #binding-cells = <0>;
+            bindings = <&mac_left_word>, <&mac_left_spaces>;
+            mods = <(MOD_LCTL|MOD_RCTL)>;
+        };
+
         mac_left: mac_left {
             compatible = "zmk,behavior-mod-morph";
             label = "MAC_LEFT";
             #binding-cells = <0>;
-            bindings = <&mac_left_word>, <&kp LG(LEFT_BRACKET)>;
+            bindings = <&mac_left_ctrl>, <&kp LG(LEFT_BRACKET)>;
             mods = <(MOD_LALT|MOD_RALT)>;
         };
 
@@ -54,11 +72,29 @@
             mods = <(MOD_LGUI|MOD_RGUI)>;
         };
 
+        // Ctrl (+Cmd) + arrow -> exactly Ctrl+arrow (macOS "move to space" shortcut)
+        mac_right_spaces: mac_right_spaces {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_RIGHT_SPACES";
+            #binding-cells = <0>;
+            bindings = <&kp LC(RIGHT)>, <&kp LC(RIGHT)>;
+            mods = <(MOD_LGUI|MOD_RGUI)>;
+        };
+
+        // Ctrl held (e.g. Ctrl+Cmd+arrow for Spaces): send Ctrl+arrow
+        mac_right_ctrl: mac_right_ctrl {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_RIGHT_CTRL";
+            #binding-cells = <0>;
+            bindings = <&mac_right_word>, <&mac_right_spaces>;
+            mods = <(MOD_LCTL|MOD_RCTL)>;
+        };
+
         mac_right: mac_right {
             compatible = "zmk,behavior-mod-morph";
             label = "MAC_RIGHT";
             #binding-cells = <0>;
-            bindings = <&mac_right_word>, <&kp LG(RIGHT_BRACKET)>;
+            bindings = <&mac_right_ctrl>, <&kp LG(RIGHT_BRACKET)>;
             mods = <(MOD_LALT|MOD_RALT)>;
         };
 
