@@ -38,11 +38,21 @@
             mods = <(MOD_LGUI|MOD_RGUI)>;
         };
 
+        // Ctrl held (e.g. Ctrl+Cmd+arrow for Spaces): pass the arrow through unchanged
+        mac_left_ctrl: mac_left_ctrl {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_LEFT_CTRL";
+            #binding-cells = <0>;
+            bindings = <&mac_left_word>, <&kp LEFT>;
+            mods = <(MOD_LCTL|MOD_RCTL)>;
+            keep-mods = <(MOD_LCTL|MOD_RCTL)>;
+        };
+
         mac_left: mac_left {
             compatible = "zmk,behavior-mod-morph";
             label = "MAC_LEFT";
             #binding-cells = <0>;
-            bindings = <&mac_left_word>, <&kp LG(LEFT_BRACKET)>;
+            bindings = <&mac_left_ctrl>, <&kp LG(LEFT_BRACKET)>;
             mods = <(MOD_LALT|MOD_RALT)>;
         };
 
@@ -54,11 +64,21 @@
             mods = <(MOD_LGUI|MOD_RGUI)>;
         };
 
+        // Ctrl held (e.g. Ctrl+Cmd+arrow for Spaces): pass the arrow through unchanged
+        mac_right_ctrl: mac_right_ctrl {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_RIGHT_CTRL";
+            #binding-cells = <0>;
+            bindings = <&mac_right_word>, <&kp RIGHT>;
+            mods = <(MOD_LCTL|MOD_RCTL)>;
+            keep-mods = <(MOD_LCTL|MOD_RCTL)>;
+        };
+
         mac_right: mac_right {
             compatible = "zmk,behavior-mod-morph";
             label = "MAC_RIGHT";
             #binding-cells = <0>;
-            bindings = <&mac_right_word>, <&kp LG(RIGHT_BRACKET)>;
+            bindings = <&mac_right_ctrl>, <&kp LG(RIGHT_BRACKET)>;
             mods = <(MOD_LALT|MOD_RALT)>;
         };
 
