@@ -38,14 +38,22 @@
             mods = <(MOD_LGUI|MOD_RGUI)>;
         };
 
-        // Ctrl held (e.g. Ctrl+Cmd+arrow for Spaces): pass the arrow through unchanged
+        // Ctrl (+Cmd) + arrow -> exactly Ctrl+arrow (macOS "move to space" shortcut)
+        mac_left_spaces: mac_left_spaces {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_LEFT_SPACES";
+            #binding-cells = <0>;
+            bindings = <&kp LC(LEFT)>, <&kp LC(LEFT)>;
+            mods = <(MOD_LGUI|MOD_RGUI)>;
+        };
+
+        // Ctrl held (e.g. Ctrl+Cmd+arrow for Spaces): send Ctrl+arrow
         mac_left_ctrl: mac_left_ctrl {
             compatible = "zmk,behavior-mod-morph";
             label = "MAC_LEFT_CTRL";
             #binding-cells = <0>;
-            bindings = <&mac_left_word>, <&kp LEFT>;
+            bindings = <&mac_left_word>, <&mac_left_spaces>;
             mods = <(MOD_LCTL|MOD_RCTL)>;
-            keep-mods = <(MOD_LCTL|MOD_RCTL)>;
         };
 
         mac_left: mac_left {
@@ -64,14 +72,22 @@
             mods = <(MOD_LGUI|MOD_RGUI)>;
         };
 
-        // Ctrl held (e.g. Ctrl+Cmd+arrow for Spaces): pass the arrow through unchanged
+        // Ctrl (+Cmd) + arrow -> exactly Ctrl+arrow (macOS "move to space" shortcut)
+        mac_right_spaces: mac_right_spaces {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_RIGHT_SPACES";
+            #binding-cells = <0>;
+            bindings = <&kp LC(RIGHT)>, <&kp LC(RIGHT)>;
+            mods = <(MOD_LGUI|MOD_RGUI)>;
+        };
+
+        // Ctrl held (e.g. Ctrl+Cmd+arrow for Spaces): send Ctrl+arrow
         mac_right_ctrl: mac_right_ctrl {
             compatible = "zmk,behavior-mod-morph";
             label = "MAC_RIGHT_CTRL";
             #binding-cells = <0>;
-            bindings = <&mac_right_word>, <&kp RIGHT>;
+            bindings = <&mac_right_word>, <&mac_right_spaces>;
             mods = <(MOD_LCTL|MOD_RCTL)>;
-            keep-mods = <(MOD_LCTL|MOD_RCTL)>;
         };
 
         mac_right: mac_right {
