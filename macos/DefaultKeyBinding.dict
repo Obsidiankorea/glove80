@@ -1,0 +1,29 @@
+/* ~/Library/KeyBindings/DefaultKeyBinding.dict
+ * Windows-style Home/End/PgUp/PgDn for apps that use the macOS text system
+ * (Notes, Mail, TextEdit, Safari, Chrome, ...). Restart an app after installing.
+ * Editors such as Obsidian, VS Code and JetBrains handle Home/End themselves.
+ *
+ * Modifier prefixes: $ = Shift, ^ = Control, @ = Command, ~ = Option
+ * On the keyboards' Mac layer the Windows "Ctrl" position sends Cmd,
+ * so both Cmd+Home and Ctrl+Home go to the start of the document.
+ */
+{
+    "\UF729"   = moveToBeginningOfLine:;                        /* Home            line start */
+    "\UF72B"   = moveToEndOfLine:;                              /* End             line end */
+    "$\UF729"  = moveToBeginningOfLineAndModifySelection:;      /* Shift+Home      select to line start */
+    "$\UF72B"  = moveToEndOfLineAndModifySelection:;            /* Shift+End       select to line end */
+
+    "@\UF729"  = moveToBeginningOfDocument:;                    /* Cmd+Home        document start */
+    "@\UF72B"  = moveToEndOfDocument:;                          /* Cmd+End         document end */
+    "@$\UF729" = moveToBeginningOfDocumentAndModifySelection:;  /* Cmd+Shift+Home */
+    "@$\UF72B" = moveToEndOfDocumentAndModifySelection:;        /* Cmd+Shift+End */
+    "^\UF729"  = moveToBeginningOfDocument:;                    /* Ctrl+Home */
+    "^\UF72B"  = moveToEndOfDocument:;                          /* Ctrl+End */
+    "^$\UF729" = moveToBeginningOfDocumentAndModifySelection:;  /* Ctrl+Shift+Home */
+    "^$\UF72B" = moveToEndOfDocumentAndModifySelection:;        /* Ctrl+Shift+End */
+
+    "\UF72C"   = pageUp:;                                       /* PgUp            move caret up a page */
+    "\UF72D"   = pageDown:;                                     /* PgDn            move caret down a page */
+    "$\UF72C"  = pageUpAndModifySelection:;                     /* Shift+PgUp */
+    "$\UF72D"  = pageDownAndModifySelection:;                   /* Shift+PgDn */
+}
