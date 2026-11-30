@@ -44,16 +44,16 @@ EXCLUDED_DEVICES = [
     {"vendor_id": 12346, "product_id": 16452},  # ESP32 keyboard (has its own simple mods)
 ]
 
-# MacBook built-in keyboard -> Windows meaning (applied before the rules below)
-#   bottom row  fn | control | option     | command | space | command | option
-#   Windows     fn | Win     | Ctrl(=Cmd) | Alt     | space | 한/영   | Ctrl
-#   (Caps = Ctrl too, see rule 1.) Same as the old hidutil habit: option<->command.
+# MacBook built-in keyboard: simple_modifications straight to the final Mac keys.
+# (macOS 26.4+: the built-in keyboard reaches Karabiner via CGEventTap, where only
+#  simple_modifications were seen to work; so it does NOT go through the Ctrl<->Cmd swap.)
+#   Caps -> Cmd, control = Ctrl, option -> Cmd, command -> Option, right command -> 한/영, right option -> Cmd
 BUILTIN_SIMPLE = [
-    ("left_control", "left_command"),    # Win  -> Mac Ctrl
-    ("left_option", "left_control"),     # Ctrl -> Mac Cmd
-    ("left_command", "left_option"),     # Alt  -> Mac Option (next to space)
-    ("right_command", "f18"),            # 한/영 (macOS input-source shortcut = F18)
-    ("right_option", "right_control"),   # right Ctrl -> Mac Cmd
+    ("caps_lock", "left_command"),
+    ("left_option", "left_command"),
+    ("left_command", "left_option"),
+    ("right_command", "f18"),
+    ("right_option", "right_command"),
 ]
 
 # ---------------------------------------------------------------- helpers
@@ -73,7 +73,7 @@ BASE_CONDS = [
     app_unless(REMOTE),
     {"type": "device_unless", "identifiers": EXCLUDED_DEVICES},
 ]
-CTRL = var_if("win_ctrl_held")  # the Windows-Ctrl key (now Cmd) is the one held
+CTRL = {"type": "variable_unless", "name": "alt_tab_active", "value": 1}  # Cmd is not the Alt+Tab one
 
 
 def key(code, mods=None):
@@ -115,19 +115,6 @@ def rule(desc, manipulators):
 
 rules = []
 
-# 1. Built-in Caps Lock: tap = Esc, hold = Ctrl(Windows) = Cmd(Mac)
-rules.append(rule("[내장] Caps Lock: 탭 Esc / 누르고 있기 Ctrl자리(맥 Cmd)", [
-    manip(frm("caps_lock", optional=["any"]),
-          [key("left_command"), {"set_variable": {"name": "win_ctrl_held", "value": 1}}],
-          [{"type": "device_if", "identifiers": [{"is_built_in_keyboard": True}]}],
-          to_if_alone=[key("escape")],
-          to_after_key_up=[{"set_variable": {"name": "win_ctrl_held", "value": 0}}]),
-    # inside a Windows remote desktop / VM: plain Ctrl, like the external keyboards
-    {"type": "basic", "from": frm("caps_lock", optional=["any"]), "to": [key("left_control")],
-     "to_if_alone": [key("escape")],
-     "conditions": [app_if(REMOTE), {"type": "device_if", "identifiers": [{"is_built_in_keyboard": True}]}]},
-]))
-
 # 1-1. Built-in fn+F4 -> Pause (Snipaste). F4 alone stays F4.
 rules.append(rule("[내장] fn+F4 = Pause (Snipaste 스크린샷), F4 단독은 그대로", [
     manip(frm("f4", mandatory=["fn"]), key("pause"),
@@ -139,7 +126,8 @@ rules.append(rule("Alt+Tab = 앱 전환 (Alt를 누르고 있는 동안 계속 �
     manip(frm(side + "_option", optional=["any"]), key(side + "_option"),
           to_if_other_key_pressed=[{
               "other_keys": [{"key_code": "tab", "modifiers": {"optional": ["any"]}}],
-              "to": [key(side + "_command")]}])
+              "to": [key(side + "_command"), {"set_variable": {"name": "alt_tab_active", "value": 1}}]}],
+          to_after_key_up=[{"set_variable": {"name": "alt_tab_active", "value": 0}}])
     for side in ("left", "right")
 ]))
 
@@ -234,18 +222,19 @@ rules.append(rule("기타 윈도우 단축키: Ctrl+Y 다시 실행, Ctrl+H 방�
 ]))
 
 # 11. Base swap: Ctrl <-> Cmd (Win key -> Ctrl, tap = Raycast)  -- must be last
+NOT_BUILTIN = {"type": "device_unless", "identifiers": [{"is_built_in_keyboard": True}]}
+
+
 def ctrl_to_cmd(side):
-    return manip(frm(side + "_control", optional=["any"]),
-                 [key(side + "_command"), {"set_variable": {"name": "win_ctrl_held", "value": 1}}],
-                 to_after_key_up=[{"set_variable": {"name": "win_ctrl_held", "value": 0}}])
+    return manip(frm(side + "_control", optional=["any"]), key(side + "_command"), [NOT_BUILTIN])
 
 
-rules.append(rule("기본: Ctrl→Cmd, Win→Ctrl (Win 탭 = Raycast)", [
+rules.append(rule("[외장] 기본: Ctrl→Cmd, Win→Ctrl (Win 탭 = Raycast)", [
     ctrl_to_cmd("left"),
     ctrl_to_cmd("right"),
-    manip(frm("left_command", optional=["any"]), key("left_control"),
+    manip(frm("left_command", optional=["any"]), key("left_control"), [NOT_BUILTIN],
           to_if_alone=[key("spacebar", ["left_command"])]),
-    manip(frm("right_command", optional=["any"]), key("right_control"),
+    manip(frm("right_command", optional=["any"]), key("right_control"), [NOT_BUILTIN],
           to_if_alone=[key("spacebar", ["left_command"])]),  # Adv360 Win key taps right Win
 ]))
 

@@ -1,7 +1,7 @@
 [
   {
     "from": {
-      "key_code": "left_control"
+      "key_code": "caps_lock"
     },
     "to": [
       {
@@ -15,7 +15,7 @@
     },
     "to": [
       {
-        "key_code": "left_control"
+        "key_code": "left_command"
       }
     ]
   },
@@ -45,7 +45,7 @@
     },
     "to": [
       {
-        "key_code": "right_control"
+        "key_code": "right_command"
       }
     ]
   }

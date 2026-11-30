@@ -22,10 +22,12 @@
 | Ctrl+Y / Ctrl+H | 다시 실행 / 브라우저 방문 기록·편집기 바꾸기 |
 | Alt + F4 / Ctrl+Shift+Esc | 앱 종료 / 활성 상태 보기 |
 | F5 / Ctrl+F5 / F12 (브라우저), F2 (파인더) | 새로고침 / 강력 새로고침 / 개발자 도구, 이름 바꾸기 |
-| 맥북 내장 Caps | 탭 Esc, 누르고 있기 Ctrl 자리(Cmd) |
-| 맥북 내장 아래 줄 | control=Win(맥 Ctrl), option=Ctrl(맥 Cmd), command=Alt(맥 Option), 오른쪽 command=한/영(F18), 오른쪽 option=Ctrl(맥 Cmd) |
+| 맥북 내장 Caps | Cmd (탭 기능 없음) |
+| 맥북 내장 아래 줄 | control=Ctrl, option=Cmd, command=Option, 오른쪽 command=한/영(F18), 오른쪽 option=Cmd |
 | 맥북 내장 fn+F4 | Pause (Snipaste). F4 단독은 F4 그대로 |
 
 원격 데스크톱·가상 머신 앱에서는 아무것도 바꾸지 않는다 (윈도우 키 그대로).
 
 macOS 26.4 이후 내장 키보드는 CGEventTap 방식으로만 Karabiner에 들어온다 → `install.sh`가 `enable_cgeventtap_fallback`을 켠다.
+내장 키보드는 simple_modifications로 바로 맥 키가 되고(Ctrl↔Cmd 교환 규칙은 외장 키보드만), 조합키 규칙(단어 이동·지우기, 뒤로/앞으로 등)은 공통으로 적용된다.
+급할 때 끄기: `karabiner_cli --select-profile "끄기"` / 다시 켜기: `--select-profile "Default profile"`
