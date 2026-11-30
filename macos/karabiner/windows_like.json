@@ -69,7 +69,8 @@
           },
           "to": [
             {
-              "key_code": "fn"
+              "key_code": "fn",
+              "lazy": true
             }
           ],
           "conditions": [

@@ -124,7 +124,7 @@ rules.append(rule("[내장] fn+F4 = Pause (Snipaste 스크린샷), F4 단독은 
 # 1-2. fn(Globe): tap alone = emoji picker, hold = plain fn modifier (no popup while combining)
 #      macOS "Press Globe key to" is set to "Do Nothing" (AppleFnUsageType=0) by install.sh
 rules.append(rule("fn(🌐): 탭 = 이모지, 누르고 있기 = fn 수정자 (이모지 창 안 뜸)", [
-    manip(frm("fn", optional=["any"]), key("fn"),
+    manip(frm("fn", optional=["any"]), {"key_code": "fn", "lazy": True},  # fn reaches macOS only with another key
           to_if_alone=[key("spacebar", ["left_command", "left_control"])]),
 ]))
 
