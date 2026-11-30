@@ -24,6 +24,6 @@
 | F5 / Ctrl+F5 / F12 (브라우저), F2 (파인더) | 새로고침 / 강력 새로고침 / 개발자 도구, 이름 바꾸기 |
 | 맥북 내장 Caps | 탭 Esc, 누르고 있기 Ctrl 자리(Cmd) |
 | 맥북 내장 아래 줄 | control=Ctrl, option=Win, command=Alt, 오른쪽 command=한/영(F18), 오른쪽 option=Ctrl |
-| 맥북 내장 F4 | Pause (Snipaste) |
+| 맥북 내장 fn+F4 | Pause (Snipaste). F4 단독은 F4 그대로 |
 
 원격 데스크톱·가상 머신 앱에서는 아무것도 바꾸지 않는다 (윈도우 키 그대로).

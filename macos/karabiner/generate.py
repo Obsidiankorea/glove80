@@ -52,7 +52,6 @@ BUILTIN_SIMPLE = [
     ("left_command", "left_option"),     # Alt position (next to space)
     ("right_command", "f18"),            # 한/영 (macOS input-source shortcut = F18)
     ("right_option", "right_control"),   # right Ctrl
-    ("f4", "pause"),                     # Snipaste screenshot (no Pause key on MacBook)
 ]
 
 # ---------------------------------------------------------------- helpers
@@ -125,6 +124,12 @@ rules.append(rule("[내장] Caps Lock: 탭 Esc / 누르고 있기 Ctrl자리(맥
     {"type": "basic", "from": frm("caps_lock", optional=["any"]), "to": [key("left_control")],
      "to_if_alone": [key("escape")],
      "conditions": [app_if(REMOTE), {"type": "device_if", "identifiers": [{"is_built_in_keyboard": True}]}]},
+]))
+
+# 1-1. Built-in fn+F4 -> Pause (Snipaste). F4 alone stays F4.
+rules.append(rule("[내장] fn+F4 = Pause (Snipaste 스크린샷), F4 단독은 그대로", [
+    manip(frm("f4", mandatory=["fn"]), key("pause"),
+          [{"type": "device_if", "identifiers": [{"is_built_in_keyboard": True}]}]),
 ]))
 
 # 2. Alt+Tab -> app switcher that stays open while Alt is held
@@ -219,7 +224,6 @@ rules.append(rule("기타 윈도우 단축키: Ctrl+Y 다시 실행, Ctrl+H 방�
     manip(frm("h", mandatory=["command"]), key("y", ["left_command"]), [app_if(BROWSERS), CTRL]),
     manip(frm("h", mandatory=["command"]), key("f", ["left_command", "left_option"]), [app_unless(TERMINALS), CTRL]),
     manip(frm("f4", mandatory=["option"]), key("q", ["left_command"])),
-    manip(frm("pause", mandatory=["option"]), key("q", ["left_command"])),  # built-in F4 is Pause
     manip(frm("escape", mandatory=["command", "shift"]), shell("open -a 'Activity Monitor'"), [CTRL]),
     manip(frm("f5"), key("r", ["left_command"]), [app_if(BROWSERS)]),
     manip(frm("f5", mandatory=["command"]), key("r", ["left_command", "left_shift"]), [app_if(BROWSERS), CTRL]),
