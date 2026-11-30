@@ -44,6 +44,9 @@ json.dump(cfg, open(cfg_path, "w"), ensure_ascii=False, indent=4)
 print(f"karabiner.json: {len(new_rules)} rules installed, {len(old)} other rules kept")
 EOF
 
+# Globe key: Karabiner opens the emoji picker on tap; macOS itself does nothing
+defaults write com.apple.HIToolbox AppleFnUsageType -int 0
+
 # Old hidutil mappings would remap Karabiner's output again -> remove them
 BK="$HOME/Library/LaunchAgents/disabled-by-karabiner-$STAMP"
 for f in "$HOME"/Library/LaunchAgents/com.local.KeyRemapping.*.plist; do

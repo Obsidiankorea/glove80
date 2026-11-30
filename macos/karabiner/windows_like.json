@@ -55,6 +55,60 @@
       ]
     },
     {
+      "description": "[Win감각] fn(🌐): 탭 = 이모지, 누르고 있기 = fn 수정자 (이모지 창 안 뜸)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "fn",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "fn"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.rdc",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.parallels\\.",
+                "^com\\.vmware\\.fusion$",
+                "^com\\.utmapp\\.UTM$",
+                "^com\\.p5sys\\.jump\\.mac",
+                "^com\\.teamviewer\\.",
+                "^com\\.realvnc\\."
+              ]
+            },
+            {
+              "type": "device_unless",
+              "identifiers": [
+                {
+                  "vendor_id": 12346,
+                  "product_id": 16452
+                }
+              ]
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "spacebar",
+              "modifiers": [
+                "left_command",
+                "left_control"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "description": "[Win감각] Alt+Tab = 앱 전환 (Alt를 누르고 있는 동안 계속 전환)",
       "manipulators": [
         {

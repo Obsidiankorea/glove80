@@ -19,6 +19,7 @@
 | Win 탭, Win+R | Raycast (Cmd+Space) |
 | Win + E / D / L / . / V / Tab / I | 파인더 / 바탕화면 / 잠금 / 이모지 / 클립보드(Raycast) / Mission Control / 설정 |
 | Win + Shift + S | Pause (Snipaste) |
+| fn(🌐) 탭 / 누르고 있기 | 이모지 창 / fn 수정자 (조합할 때 이모지 안 뜸, macOS 🌐 동작 = 안 함) |
 | Ctrl+Y / Ctrl+H | 다시 실행 / 브라우저 방문 기록·편집기 바꾸기 |
 | Alt + F4 / Ctrl+Shift+Esc | 앱 종료 / 활성 상태 보기 |
 | F5 / Ctrl+F5 / F12 (브라우저), F2 (파인더) | 새로고침 / 강력 새로고침 / 개발자 도구, 이름 바꾸기 |
