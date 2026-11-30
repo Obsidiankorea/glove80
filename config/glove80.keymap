@@ -724,7 +724,7 @@
             // Q Quick Note, D dictation, arrows = Home/End/PgUp/PgDn, Backspace = forward Delete.
 
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &kp PAUSE_BREAK  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &kp LC(LG(SPACE))  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &kp LC(F3)  &trans  &fn_globe_d  &kp LC(LG(F))  &trans  &kp F11  &trans  &trans  &trans  &trans  &trans
