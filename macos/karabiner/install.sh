@@ -30,6 +30,14 @@ devs = prof.setdefault("devices", [])
 devs[:] = [d for d in devs if not d.get("identifiers", {}).get("is_built_in_keyboard")]
 devs.append({"identifiers": {"is_keyboard": True, "is_built_in_keyboard": True},
              "simple_modifications": json.load(open(simple_path))})
+# Glove80 (MoErgo 5824) and Adv360 Pro (Kinesis 10730) also report a mouse (ZMK mouse keys),
+# and Karabiner ignores keyboard+mouse devices by default -> modify them explicitly.
+EXTERNAL = [(5824, 10201), (5824, 10203),  # Glove80 USB / Bluetooth
+            (10730, 866), (10730, 867)]   # Adv360 Pro (check with karabiner_cli --list-connected-devices)
+devs[:] = [d for d in devs if (d.get("identifiers", {}).get("vendor_id"), d.get("identifiers", {}).get("product_id")) not in EXTERNAL]
+for vid, pid in EXTERNAL:
+    devs.append({"identifiers": {"is_keyboard": True, "is_pointing_device": True,
+                                 "vendor_id": vid, "product_id": pid}, "ignore": False})
 json.dump(cfg, open(cfg_path, "w"), ensure_ascii=False, indent=4)
 print(f"karabiner.json: {len(new_rules)} rules installed, {len(old)} other rules kept")
 EOF
