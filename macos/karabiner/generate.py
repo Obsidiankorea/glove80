@@ -44,14 +44,16 @@ EXCLUDED_DEVICES = [
     {"vendor_id": 12346, "product_id": 16452},  # ESP32 keyboard (has its own simple mods)
 ]
 
-# MacBook built-in keyboard -> Windows positions (applied before the rules below)
-#   bottom row  fn | control | option | command | space | command | option
-#   Windows     fn | Ctrl    | Win    | Alt     | space | 한/영   | Ctrl
+# MacBook built-in keyboard -> Windows meaning (applied before the rules below)
+#   bottom row  fn | control | option     | command | space | command | option
+#   Windows     fn | Win     | Ctrl(=Cmd) | Alt     | space | 한/영   | Ctrl
+#   (Caps = Ctrl too, see rule 1.) Same as the old hidutil habit: option<->command.
 BUILTIN_SIMPLE = [
-    ("left_option", "left_command"),     # Win position
-    ("left_command", "left_option"),     # Alt position (next to space)
+    ("left_control", "left_command"),    # Win  -> Mac Ctrl
+    ("left_option", "left_control"),     # Ctrl -> Mac Cmd
+    ("left_command", "left_option"),     # Alt  -> Mac Option (next to space)
     ("right_command", "f18"),            # 한/영 (macOS input-source shortcut = F18)
-    ("right_option", "right_control"),   # right Ctrl
+    ("right_option", "right_control"),   # right Ctrl -> Mac Cmd
 ]
 
 # ---------------------------------------------------------------- helpers

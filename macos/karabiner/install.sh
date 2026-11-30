@@ -26,6 +26,8 @@ cm = prof.setdefault("complex_modifications", {})
 old = [r for r in cm.get("rules", []) if not r.get("description", "").startswith("[Win감각] ")]
 cm["rules"] = new_rules + old
 cm.setdefault("parameters", {})["basic.to_if_alone_timeout_milliseconds"] = 500
+# macOS 26.4+: built-in keyboard events only reach Karabiner through CGEventTap
+cfg.setdefault("global", {})["enable_cgeventtap_fallback"] = True
 devs = prof.setdefault("devices", [])
 devs[:] = [d for d in devs if not d.get("identifiers", {}).get("is_built_in_keyboard")]
 devs.append({"identifiers": {"is_keyboard": True, "is_built_in_keyboard": True},
