@@ -144,30 +144,6 @@ rules.append(rule("Ctrl+Win+←/→ = 데스크톱 이동", [
     for a in ("left_arrow", "right_arrow")
 ]))
 
-# 4. Win shortcuts (Win is now Mac Control)
-WIN = {"mandatory": ["control"]}
-win_tile = [
-    ("left_arrow", key("left_arrow", ["fn", "left_control"])),    # snap left
-    ("right_arrow", key("right_arrow", ["fn", "left_control"])),  # snap right
-    ("up_arrow", key("f", ["fn", "left_control"])),               # maximize (Fill)
-    ("down_arrow", key("r", ["fn", "left_control"])),             # restore
-]
-win_keys = [
-    ("e", shell("open ~")),                                              # Explorer -> Finder
-    ("d", key("f11")),                                                   # show desktop
-    ("l", key("q", ["left_command", "left_control"])),                   # lock screen
-    ("period", key("spacebar", ["left_command", "left_control"])),       # emoji
-    ("v", shell("open raycast://extensions/raycast/clipboard-history/clipboard-history")),
-    ("tab", {"apple_vendor_keyboard_key_code": "mission_control"}),      # task view
-    ("i", shell("open -b com.apple.systempreferences")),                 # settings
-    ("r", key("spacebar", ["left_command"])),                            # run -> Raycast
-]
-rules.append(rule("Win 단축키: Win+←/→/↑/↓ 창 배치, E 파인더, D 바탕화면, L 잠금, . 이모지, V 클립보드, Tab 미션컨트롤, I 설정, R/탭 Raycast, Shift+S 스크린샷", [
-    *[manip(frm(k, mandatory=["control"]), t) for k, t in win_tile],
-    *[manip(frm(k, mandatory=["control"]), t) for k, t in win_keys],
-    manip(frm("s", mandatory=["control", "shift"]), key("pause")),
-]))
-
 # 5. Ctrl+Tab -> next tab (not app switcher)
 rules.append(rule("Ctrl+Tab = 다음 탭", [
     manip(frm("tab", mandatory=["command"], optional=["shift"]), key("tab", ["left_control"]), [CTRL]),
@@ -236,13 +212,11 @@ def ctrl_to_cmd(side):
     return manip(frm(side + "_control", optional=["any"]), key(side + "_command"), [NOT_BUILTIN])
 
 
-rules.append(rule("[외장] 기본: Ctrl→Cmd, Win→Ctrl (Win 탭 = Raycast)", [
+rules.append(rule("[외장] 기본: Ctrl→Cmd, Win→Ctrl", [
     ctrl_to_cmd("left"),
     ctrl_to_cmd("right"),
-    manip(frm("left_command", optional=["any"]), key("left_control"), [NOT_BUILTIN],
-          to_if_alone=[key("spacebar", ["left_command"])]),
-    manip(frm("right_command", optional=["any"]), key("right_control"), [NOT_BUILTIN],
-          to_if_alone=[key("spacebar", ["left_command"])]),  # Adv360 Win key taps right Win
+    manip(frm("left_command", optional=["any"]), key("left_control"), [NOT_BUILTIN]),
+    manip(frm("right_command", optional=["any"]), key("right_control"), [NOT_BUILTIN]),
 ]))
 
 out = {"title": "Windows 감각 (Glove80·Adv360·맥북 내장 공통)", "rules": rules}
