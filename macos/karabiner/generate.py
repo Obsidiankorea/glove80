@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Karabiner-Elements rules: Windows finger habits on macOS, for every keyboard.
+
+Idea
+----
+* Every keyboard sends *Windows* keys to the Mac:
+    - Glove80 / Adv360: firmware Windows layer (layer 0) on every connection.
+    - MacBook built-in keyboard: simple_modifications move keys to Windows
+      positions (see BUILTIN_SIMPLE below).
+* Karabiner then turns Windows meaning into Mac meaning, in ONE place:
+    Ctrl -> Cmd, Win -> Ctrl, Alt -> Option, plus the combos below.
+
+Run:  python3 generate.py   -> writes windows_like.json next to this file
+Install: bash install.sh
+"""
+import json
+import pathlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+
+# ---------------------------------------------------------------- apps
+TERMINALS = [
+    r"^com\.apple\.Terminal$", r"^com\.googlecode\.iterm2$", r"^com\.mitchellh\.ghostty$",
+    r"^dev\.warp\.Warp", r"^com\.github\.wez\.wezterm$", r"^net\.kovidgoyal\.kitty$",
+    r"^org\.alacritty$", r"^io\.alacritty$",
+]
+# Windows inside the Mac: send keys untouched (keyboards already send Windows keys)
+REMOTE = [
+    r"^com\.microsoft\.rdc", r"^com\.microsoft\.rdc\.macos$", r"^com\.parallels\.",
+    r"^com\.vmware\.fusion$", r"^com\.utmapp\.UTM$", r"^com\.p5sys\.jump\.mac",
+    r"^com\.teamviewer\.", r"^com\.realvnc\.",
+]
+BROWSERS = [
+    r"^com\.google\.Chrome", r"^com\.apple\.Safari$", r"^company\.thebrowser\.",
+    r"^org\.mozilla\.firefox$", r"^com\.microsoft\.edgemac", r"^com\.naver\.Whale$",
+    r"^com\.brave\.Browser",
+]
+VSCODE_LIKE = [r"^com\.todesktop\.230313mzl4w4u92$", r"^com\.microsoft\.VSCode"]  # Cursor, VS Code
+OBSIDIAN = [r"^md\.obsidian$"]
+FINDER = [r"^com\.apple\.finder$"]
+
+# Keyboards that already convert to Mac keys by themselves -> leave alone
+EXCLUDED_DEVICES = [
+    {"vendor_id": 12346, "product_id": 16452},  # ESP32 keyboard (has its own simple mods)
+]
+
+# MacBook built-in keyboard: simple_modifications straight to the final Mac keys.
+# (macOS 26.4+: the built-in keyboard reaches Karabiner via CGEventTap, where only
+#  simple_modifications were seen to work; so it does NOT go through the Ctrl<->Cmd swap.)
+#   Caps -> Cmd, control = Ctrl, option -> Cmd, command -> Option, right command -> 한/영, right option -> Cmd
+BUILTIN_SIMPLE = [
+    ("caps_lock", "left_command"),
+    ("left_option", "left_command"),
+    ("left_command", "left_option"),
+    ("right_command", "f18"),
+    ("right_option", "right_command"),
+]
+
+# ---------------------------------------------------------------- helpers
+def app_if(ids):
+    return {"type": "frontmost_application_if", "bundle_identifiers": ids}
+
+
+def app_unless(ids):
+    return {"type": "frontmost_application_unless", "bundle_identifiers": ids}
+
+
+def var_if(name, value=1):
+    return {"type": "variable_if", "name": name, "value": value}
+
+
+BASE_CONDS = [
+    app_unless(REMOTE),
+    {"type": "device_unless", "identifiers": EXCLUDED_DEVICES},
+]
+CTRL = {"type": "variable_unless", "name": "alt_tab_active", "value": 1}  # Cmd is not the Alt+Tab one
+
+
+def key(code, mods=None):
+    k = {"key_code": code}
+    if mods:
+        k["modifiers"] = mods
+    return k
+
+
+def frm(code, mandatory=None, optional=None):
+    f = {"key_code": code}
+    m = {}
+    if mandatory:
+        m["mandatory"] = mandatory
+    if optional:
+        m["optional"] = optional
+    if m:
+        f["modifiers"] = m
+    return f
+
+
+def manip(from_, to, conds=(), **extra):
+    m = {"type": "basic", "from": from_, "to": to if isinstance(to, list) else [to],
+         "conditions": BASE_CONDS + list(conds)}
+    m.update(extra)
+    return m
+
+
+def shell(cmd):
+    return {"shell_command": cmd}
+
+
+PREFIX = "[Win감각] "  # install.sh replaces rules with this prefix
+
+
+def rule(desc, manipulators):
+    return {"description": PREFIX + desc, "manipulators": manipulators}
+
+
+rules = []
+
+# 1-1. Built-in fn+F4 -> Pause (Snipaste). F4 alone stays F4.
+rules.append(rule("[내장] fn+F4 = Pause (Snipaste 스크린샷), F4 단독은 그대로", [
+    manip(frm("f4", mandatory=["fn"]), key("pause"),
+          [{"type": "device_if", "identifiers": [{"is_built_in_keyboard": True}]}]),
+]))
+
+# 1-2. fn(Globe): tap alone = emoji picker, hold = plain fn modifier (no popup while combining)
+#      macOS "Press Globe key to" is set to "Do Nothing" (AppleFnUsageType=0) by install.sh
+rules.append(rule("fn(🌐): 탭 = 이모지, 누르고 있기 = fn 수정자 (이모지 창 안 뜸)", [
+    manip(frm("fn", optional=["any"]), {"key_code": "fn", "lazy": True},  # fn reaches macOS only with another key
+          to_if_alone=[key("spacebar", ["left_command", "left_control"])]),
+]))
+
+# 1-3. External keyboards: Right Alt = 한/영 (Windows Korean IME habit) -> F18 (macOS input-source shortcut)
+#      Glove80 RALT thumb key, Adv360 K+L combo. Built-in right option is untouched (it is Cmd).
+rules.append(rule("[외장] 오른쪽 Alt = 한/영 (F18)", [
+    manip(frm("right_option", optional=["any"]), key("f18"),
+          [{"type": "device_unless", "identifiers": [{"is_built_in_keyboard": True}]}]),
+]))
+
+# 2. Alt+Tab -> app switcher that stays open while Alt is held
+rules.append(rule("Alt+Tab = 앱 전환 (Alt를 누르고 있는 동안 계속 전환)", [
+    manip(frm(side + "_option", optional=["any"]), key(side + "_option"),
+          to_if_other_key_pressed=[{
+              "other_keys": [{"key_code": "tab", "modifiers": {"optional": ["any"]}}],
+              "to": [key(side + "_command"), {"set_variable": {"name": "alt_tab_active", "value": 1}}]}],
+          to_after_key_up=[{"set_variable": {"name": "alt_tab_active", "value": 0}}])
+    for side in ("left", "right")
+]))
+
+# 3. Ctrl+Win+Left/Right -> switch desktop (macOS: Ctrl+Left/Right)
+rules.append(rule("Ctrl+Win+←/→ = 데스크톱 이동", [
+    manip(frm(a, mandatory=["command", "control"]), key(a, ["left_control"]))
+    for a in ("left_arrow", "right_arrow")
+]))
+
+# 7. Word move / delete, paragraph move
+rules.append(rule("Ctrl+←/→ 단어 이동, Ctrl+↑/↓ 문단 이동, Ctrl+Backspace/Delete 단어 지우기", [
+    # terminals: readline / zsh keys
+    manip(frm("left_arrow", mandatory=["command"]), [key("escape"), key("b")], [app_if(TERMINALS), CTRL]),
+    manip(frm("right_arrow", mandatory=["command"]), [key("escape"), key("f")], [app_if(TERMINALS), CTRL]),
+    manip(frm("delete_or_backspace", mandatory=["command"]), key("w", ["left_control"]), [app_if(TERMINALS), CTRL]),
+    manip(frm("delete_forward", mandatory=["command"]), [key("escape"), key("d")], [app_if(TERMINALS), CTRL]),
+    # everything else
+    *[manip(frm(k, mandatory=["command"], optional=["shift"]), key(k, ["left_option"]), [app_unless(TERMINALS), CTRL])
+      for k in ("left_arrow", "right_arrow", "up_arrow", "down_arrow", "delete_or_backspace", "delete_forward")],
+]))
+
+# 8. Home / End
+rules.append(rule("Home/End = 줄 처음/끝, Ctrl+Home/End = 문서 처음/끝 (Shift = 선택)", [
+    manip(frm("home"), key("a", ["left_control"]), [app_if(TERMINALS)]),
+    manip(frm("end"), key("e", ["left_control"]), [app_if(TERMINALS)]),
+    manip(frm("home", mandatory=["command"], optional=["shift"]), key("up_arrow", ["left_command"]), [app_unless(TERMINALS), CTRL]),
+    manip(frm("end", mandatory=["command"], optional=["shift"]), key("down_arrow", ["left_command"]), [app_unless(TERMINALS), CTRL]),
+    manip(frm("home", optional=["shift"]), key("left_arrow", ["left_command"]), [app_unless(TERMINALS)]),
+    manip(frm("end", optional=["shift"]), key("right_arrow", ["left_command"]), [app_unless(TERMINALS)]),
+]))
+
+# 9. Alt+Left/Right -> back / forward
+rules.append(rule("Alt+←/→ = 뒤로/앞으로 (Cursor·VS Code·옵시디언은 각 앱의 뒤로 가기)", [
+    manip(frm("left_arrow", mandatory=["option"]), key("hyphen", ["left_control"]), [app_if(VSCODE_LIKE)]),
+    manip(frm("right_arrow", mandatory=["option"]), key("hyphen", ["left_control", "left_shift"]), [app_if(VSCODE_LIKE)]),
+    manip(frm("left_arrow", mandatory=["option"]), key("left_arrow", ["left_command", "left_option"]), [app_if(OBSIDIAN)]),
+    manip(frm("right_arrow", mandatory=["option"]), key("right_arrow", ["left_command", "left_option"]), [app_if(OBSIDIAN)]),
+    manip(frm("left_arrow", mandatory=["option"]), key("open_bracket", ["left_command"]), [app_unless(TERMINALS)]),
+    manip(frm("right_arrow", mandatory=["option"]), key("close_bracket", ["left_command"]), [app_unless(TERMINALS)]),
+]))
+
+# 10. Other Windows shortcuts
+rules.append(rule("기타 윈도우 단축키: Ctrl+Y 다시 실행, Ctrl+H 방문 기록/바꾸기, Alt+F4 종료, Ctrl+Shift+Esc 작업 관리자, F5 새로고침, F12 개발자 도구, F2 이름 바꾸기", [
+    manip(frm("y", mandatory=["command"]), key("z", ["left_command", "left_shift"]), [app_unless(TERMINALS), CTRL]),
+    manip(frm("h", mandatory=["command"]), key("y", ["left_command"]), [app_if(BROWSERS), CTRL]),
+    manip(frm("h", mandatory=["command"]), key("f", ["left_command", "left_option"]), [app_unless(TERMINALS), CTRL]),
+    manip(frm("f4", mandatory=["option"]), key("q", ["left_command"])),
+    manip(frm("escape", mandatory=["command", "shift"]), shell("open -a 'Activity Monitor'"), [CTRL]),
+    manip(frm("f5"), key("r", ["left_command"]), [app_if(BROWSERS)]),
+    manip(frm("f5", mandatory=["command"]), key("r", ["left_command", "left_shift"]), [app_if(BROWSERS), CTRL]),
+    manip(frm("f12"), key("i", ["left_command", "left_option"]), [app_if(BROWSERS)]),
+    manip(frm("f2"), key("return_or_enter"), [app_if(FINDER)]),
+]))
+
+out = {"title": "Windows 감각 (Glove80·Adv360·맥북 내장 공통)", "rules": rules}
+(HERE / "windows_like.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
+(HERE / "builtin_simple.json").write_text(json.dumps(
+    [{"from": {"key_code": a}, "to": [{"key_code": b}]} for a, b in BUILTIN_SIMPLE], indent=2) + "\n")
+print(f"{sum(len(r['manipulators']) for r in rules)} manipulators in {len(rules)} rules")
