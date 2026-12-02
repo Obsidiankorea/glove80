@@ -128,6 +128,13 @@ rules.append(rule("fn(🌐): 탭 = 이모지, 누르고 있기 = fn 수정자 (�
           to_if_alone=[key("spacebar", ["left_command", "left_control"])]),
 ]))
 
+# 1-3. External keyboards: Right Alt = 한/영 (Windows Korean IME habit) -> F18 (macOS input-source shortcut)
+#      Glove80 RALT thumb key, Adv360 K+L combo. Built-in right option is untouched (it is Cmd).
+rules.append(rule("[외장] 오른쪽 Alt = 한/영 (F18)", [
+    manip(frm("right_option", optional=["any"]), key("f18"),
+          [{"type": "device_unless", "identifiers": [{"is_built_in_keyboard": True}]}]),
+]))
+
 # 2. Alt+Tab -> app switcher that stays open while Alt is held
 rules.append(rule("Alt+Tab = 앱 전환 (Alt를 누르고 있는 동안 계속 전환)", [
     manip(frm(side + "_option", optional=["any"]), key(side + "_option"),

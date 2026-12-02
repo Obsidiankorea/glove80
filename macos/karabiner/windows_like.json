@@ -110,6 +110,59 @@
       ]
     },
     {
+      "description": "[Win감각] [외장] 오른쪽 Alt = 한/영 (F18)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "right_option",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f18"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.rdc",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.parallels\\.",
+                "^com\\.vmware\\.fusion$",
+                "^com\\.utmapp\\.UTM$",
+                "^com\\.p5sys\\.jump\\.mac",
+                "^com\\.teamviewer\\.",
+                "^com\\.realvnc\\."
+              ]
+            },
+            {
+              "type": "device_unless",
+              "identifiers": [
+                {
+                  "vendor_id": 12346,
+                  "product_id": 16452
+                }
+              ]
+            },
+            {
+              "type": "device_unless",
+              "identifiers": [
+                {
+                  "is_built_in_keyboard": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "description": "[Win감각] Alt+Tab = 앱 전환 (Alt를 누르고 있는 동안 계속 전환)",
       "manipulators": [
         {

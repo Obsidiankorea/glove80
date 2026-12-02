@@ -12,6 +12,7 @@
 | Home / End (+Shift) | 줄 처음/끝 (터미널: Ctrl+A / Ctrl+E) |
 | Cmd + Home / End | 문서 처음/끝 |
 | Option + ← / → | 뒤로/앞으로 (Cursor·VS Code: Ctrl+- / 옵시디언: Cmd+Opt+← / 그 외 Cmd+[ ]) |
+| 외장 오른쪽 Alt (Glove80 엄지, 키네시스 K+L) | 한/영 (F18). 맥북 오른쪽 option은 그대로 Cmd |
 | Option 누른 채 Tab | 앱 전환 (Option을 놓을 때까지 유지) |
 | Option + F4 | 앱 종료 |
 | Ctrl + Cmd + ← / → | 데스크톱 이동 |
