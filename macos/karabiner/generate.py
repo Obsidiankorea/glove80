@@ -144,21 +144,6 @@ rules.append(rule("Ctrl+Win+←/→ = 데스크톱 이동", [
     for a in ("left_arrow", "right_arrow")
 ]))
 
-# 5. Ctrl+Tab -> next tab (not app switcher)
-rules.append(rule("Ctrl+Tab = 다음 탭", [
-    manip(frm("tab", mandatory=["command"], optional=["shift"]), key("tab", ["left_control"]), [CTRL]),
-]))
-
-# 6. Terminals: Ctrl+letter goes to the shell (Ctrl+C = interrupt), like Windows Terminal
-TERM_CMD_SHIFT = ["c", "v", "t", "w", "n", "f"]  # Ctrl+Shift+C/V/T/W/N/F = copy/paste/tab/...
-letters = [chr(c) for c in range(ord("a"), ord("z") + 1)]
-rules.append(rule("[터미널] Ctrl+글자 = 셸 Ctrl (Ctrl+C 중단, Ctrl+V 붙여넣기, Ctrl+Shift+C/V 복사/붙여넣기)", [
-    *[manip(frm(k, mandatory=["command", "shift"]), key(k, ["left_command"]), [app_if(TERMINALS), CTRL])
-      for k in TERM_CMD_SHIFT],
-    *[manip(frm(k, mandatory=["command"]), key(k, ["left_control"]), [app_if(TERMINALS), CTRL])
-      for k in letters if k != "v"],
-]))
-
 # 7. Word move / delete, paragraph move
 rules.append(rule("Ctrl+←/→ 단어 이동, Ctrl+↑/↓ 문단 이동, Ctrl+Backspace/Delete 단어 지우기", [
     # terminals: readline / zsh keys
@@ -202,21 +187,6 @@ rules.append(rule("기타 윈도우 단축키: Ctrl+Y 다시 실행, Ctrl+H 방�
     manip(frm("f5", mandatory=["command"]), key("r", ["left_command", "left_shift"]), [app_if(BROWSERS), CTRL]),
     manip(frm("f12"), key("i", ["left_command", "left_option"]), [app_if(BROWSERS)]),
     manip(frm("f2"), key("return_or_enter"), [app_if(FINDER)]),
-]))
-
-# 11. Base swap: Ctrl <-> Cmd (Win key -> Ctrl, tap = Raycast)  -- must be last
-NOT_BUILTIN = {"type": "device_unless", "identifiers": [{"is_built_in_keyboard": True}]}
-
-
-def ctrl_to_cmd(side):
-    return manip(frm(side + "_control", optional=["any"]), key(side + "_command"), [NOT_BUILTIN])
-
-
-rules.append(rule("[외장] 기본: Ctrl→Cmd, Win→Ctrl", [
-    ctrl_to_cmd("left"),
-    ctrl_to_cmd("right"),
-    manip(frm("left_command", optional=["any"]), key("left_control"), [NOT_BUILTIN]),
-    manip(frm("right_command", optional=["any"]), key("right_control"), [NOT_BUILTIN]),
 ]))
 
 out = {"title": "Windows 감각 (Glove80·Adv360·맥북 내장 공통)", "rules": rules}
