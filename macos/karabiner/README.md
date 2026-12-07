@@ -15,7 +15,7 @@
 | 외장 오른쪽 Alt (Glove80 엄지, 키네시스 K+L) | 한/영 (F18). 맥북 오른쪽 option은 그대로 Cmd |
 | Option 누른 채 Tab | 앱 전환 (Option을 놓을 때까지 유지) |
 | Option + F4 | 앱 종료 |
-| Ctrl + Cmd + ← / → | 데스크톱 이동 |
+| Ctrl + Cmd + ← / → | 데스크톱 이동 (macOS 자체 단축키, Karabiner는 손대지 않음) |
 | Cmd + Y / Cmd + H | 다시 실행 / 브라우저 방문 기록·편집기 바꾸기 |
 | Cmd + Shift + Esc | 활성 상태 보기 |
 | F5 / Cmd+F5 / F12 (브라우저), F2 (파인더) | 새로고침 / 강력 새로고침 / 개발자 도구, 이름 바꾸기 |

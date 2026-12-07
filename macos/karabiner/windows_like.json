@@ -69,7 +69,7 @@
           },
           "to": [
             {
-              "key_code": "fn",
+              "apple_vendor_top_case_key_code": "keyboard_fn",
               "lazy": true
             }
           ],
@@ -308,99 +308,6 @@
                 "name": "alt_tab_active",
                 "value": 0
               }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "description": "[Win감각] Ctrl+Win+←/→ = 데스크톱 이동",
-      "manipulators": [
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "left_arrow",
-            "modifiers": {
-              "mandatory": [
-                "command",
-                "control"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "left_arrow",
-              "modifiers": [
-                "left_control"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_unless",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.rdc",
-                "^com\\.microsoft\\.rdc\\.macos$",
-                "^com\\.parallels\\.",
-                "^com\\.vmware\\.fusion$",
-                "^com\\.utmapp\\.UTM$",
-                "^com\\.p5sys\\.jump\\.mac",
-                "^com\\.teamviewer\\.",
-                "^com\\.realvnc\\."
-              ]
-            },
-            {
-              "type": "device_unless",
-              "identifiers": [
-                {
-                  "vendor_id": 12346,
-                  "product_id": 16452
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "right_arrow",
-            "modifiers": {
-              "mandatory": [
-                "command",
-                "control"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_control"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_unless",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.rdc",
-                "^com\\.microsoft\\.rdc\\.macos$",
-                "^com\\.parallels\\.",
-                "^com\\.vmware\\.fusion$",
-                "^com\\.utmapp\\.UTM$",
-                "^com\\.p5sys\\.jump\\.mac",
-                "^com\\.teamviewer\\.",
-                "^com\\.realvnc\\."
-              ]
-            },
-            {
-              "type": "device_unless",
-              "identifiers": [
-                {
-                  "vendor_id": 12346,
-                  "product_id": 16452
-                }
-              ]
             }
           ]
         }

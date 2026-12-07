@@ -124,7 +124,7 @@ rules.append(rule("[내장] fn+F4 = Pause (Snipaste 스크린샷), F4 단독은 
 # 1-2. fn(Globe): tap alone = emoji picker, hold = plain fn modifier (no popup while combining)
 #      macOS "Press Globe key to" is set to "Do Nothing" (AppleFnUsageType=0) by install.sh
 rules.append(rule("fn(🌐): 탭 = 이모지, 누르고 있기 = fn 수정자 (이모지 창 안 뜸)", [
-    manip(frm("fn", optional=["any"]), {"key_code": "fn", "lazy": True},  # fn reaches macOS only with another key
+    manip(frm("fn", optional=["any"]), {"apple_vendor_top_case_key_code": "keyboard_fn", "lazy": True},  # fn reaches macOS only with another key
           to_if_alone=[key("spacebar", ["left_command", "left_control"])]),
 ]))
 
@@ -145,11 +145,7 @@ rules.append(rule("Alt+Tab = 앱 전환 (Alt를 누르고 있는 동안 계속 �
     for side in ("left", "right")
 ]))
 
-# 3. Ctrl+Win+Left/Right -> switch desktop (macOS: Ctrl+Left/Right)
-rules.append(rule("Ctrl+Win+←/→ = 데스크톱 이동", [
-    manip(frm(a, mandatory=["command", "control"]), key(a, ["left_control"]))
-    for a in ("left_arrow", "right_arrow")
-]))
+# 3. Ctrl+Win+Left/Right: macOS itself is set to Ctrl+Cmd+arrows for desktops -> no rule needed
 
 # 7. Word move / delete, paragraph move
 rules.append(rule("Ctrl+←/→ 단어 이동, Ctrl+↑/↓ 문단 이동, Ctrl+Backspace/Delete 단어 지우기", [
