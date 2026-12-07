@@ -283,7 +283,7 @@
             label = "BT_0";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&out OUT_BLE &bt BT_SEL 0 &to 1>;  // BT1 = Mac -> Mac layer
+            bindings = <&out OUT_BLE &bt BT_SEL 0 &to 0>;  // BT1 = Mac -> Windows layer (Karabiner on the Mac translates)
         };
 
         bt_1_win: bt_profile_macro_1 {
